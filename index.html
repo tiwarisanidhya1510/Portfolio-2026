@@ -309,6 +309,15 @@ img{max-width:100%}
 .about .phw{align-self:start}
 @media(max-width:860px){.about{row-gap:44px}.phw{margin-bottom:6px}.abt{position:relative;z-index:0}}
 @media(hover:none){.ph:hover{transform:none}}
+
+/* ===== v6: give the About photo box a real width ===== */
+.about .phw{width:100%;min-width:0}
+@media(max-width:860px){.about .phw{width:min(100%,280px);margin-left:auto;margin-right:auto}}
+.about .ph{display:block;min-height:220px}
+.about .ph img{background:#222}
+
+/* ===== v7: remove leftover sticky offset that pushed the photo down on phones ===== */
+@media(max-width:860px){.about .phw{position:relative;top:auto!important;inset:auto;margin-top:0}}
 </style></head><body>
 <div id="prog"></div><div id="fg" aria-hidden="true"></div><nav><b>Sanidhya Tiwari</b><div><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div><small class="nl">Graphic designer and content strategist<br>Based in Bengaluru, India</small><a class="ne" href="mailto:sanidhyatiwari1510@gmail.com">sanidhyatiwari1510@gmail.com</a></nav>
 <header class="hero hero2"><div class="ghost" aria-hidden="true">PORTFOLIO</div><div id="spot"></div>
