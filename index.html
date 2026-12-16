@@ -302,6 +302,13 @@ body>section,section{padding:80px 5vw}
 /* touch: comfortable tap targets, no hover-only effects */
 @media(hover:none){.btn,.chip,.tabs button,body>nav div a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.card:hover{transform:none;box-shadow:none}.card:hover img{transform:none}}
 img{max-width:100%}
+
+/* ===== v5: fix About photo overlapping heading on phones ===== */
+.about .ph{position:relative;width:100%;aspect-ratio:3/4;height:auto;padding:0;box-sizing:border-box}
+.about .ph img{position:absolute;top:6px;left:6px;width:calc(100% - 12px);height:calc(100% - 12px);aspect-ratio:auto;max-width:none;object-fit:cover;border-radius:28px;display:block}
+.about .phw{align-self:start}
+@media(max-width:860px){.about{row-gap:44px}.phw{margin-bottom:6px}.abt{position:relative;z-index:0}}
+@media(hover:none){.ph:hover{transform:none}}
 </style></head><body>
 <div id="prog"></div><div id="fg" aria-hidden="true"></div><nav><b>Sanidhya Tiwari</b><div><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div><small class="nl">Graphic designer and content strategist<br>Based in Bengaluru, India</small><a class="ne" href="mailto:sanidhyatiwari1510@gmail.com">sanidhyatiwari1510@gmail.com</a></nav>
 <header class="hero hero2"><div class="ghost" aria-hidden="true">PORTFOLIO</div><div id="spot"></div>
