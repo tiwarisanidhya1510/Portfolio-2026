@@ -318,6 +318,95 @@ img{max-width:100%}
 
 /* ===== v7: remove leftover sticky offset that pushed the photo down on phones ===== */
 @media(max-width:860px){.about .phw{position:relative;top:auto!important;inset:auto;margin-top:0}}
+
+/* ===== v8: interactive hero photo (3D tilt, glare, parallax stickers, idle float) ===== */
+.pc{perspective:900px;touch-action:pan-y;cursor:pointer;animation:flt 6s ease-in-out infinite}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.pic{position:relative;overflow:hidden;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;will-change:transform}
+.pic::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.38),transparent 55%);opacity:0;transition:opacity .25s;mix-blend-mode:soft-light}
+.pc.act .pic::after{opacity:1}
+.pc.act .pic{transition:transform .05s linear}
+.yr{translate:calc(var(--px,0)*16px) calc(var(--py,0)*16px);transition:translate .18s ease-out,transform .3s}
+.rb{translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-22px);transition:translate .18s ease-out}
+.tape{translate:calc(var(--px,0)*8px) calc(var(--py,0)*6px)}
+.pc.pop .pic{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{40%{scale:1.06}}
+@media(min-width:1000px){.pic{border-radius:28px}}
+@media(prefers-reduced-motion:reduce){.pc{animation:none}.pic{transform:none!important}}
+
+/* ===== v9: scroll text effects (letters spread in, paragraph lights up word by word) ===== */
+.sp .w{display:inline-block;white-space:nowrap}
+.sp .ch{display:inline-block;opacity:0;transform:translateX(var(--dx,0)) translateY(.5em) scale(.7);filter:blur(7px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s ease;transition-delay:calc(var(--i)*26ms)}
+.sp.in .ch{opacity:1;transform:none;filter:none}
+.sc .wd{opacity:.16;transition:opacity .3s ease}
+.sc .wd.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.sp .ch{opacity:1;transform:none;filter:none;transition:none}.sc .wd{opacity:1}}
+
+/* ===== v10: What I do -> interactive service reel ===== */
+.svc.rl{display:flex;flex-direction:column;gap:10px}
+.svc.rl>div{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:clamp(14px,3vw,34px);row-gap:0;padding:clamp(16px,2.4vw,24px) clamp(16px,3vw,30px);background:var(--panel);border:1px solid var(--line);border-left:1px solid var(--line);border-radius:20px;cursor:pointer;transform:none;isolation:isolate;opacity:0;translate:0 26px;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.8,.2,1),border-color .3s;transition-delay:calc(var(--k,0)*70ms),calc(var(--k,0)*70ms),0s}
+.svc.rl.go>div{opacity:1;translate:0 0}
+.svc.rl>div::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.svc.rl>div.open::before{transform:scaleY(1)}
+.svc.rl>div:hover,.svc.rl>div.open{transform:none;background:var(--panel);border-color:var(--acc)}
+.svc.rl .no{font-family:Unbounded,sans-serif;font-weight:800;font-size:.85rem;color:var(--acc);transition:color .3s;min-width:2ch}
+.svc.rl h4{margin:0;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(1.1rem,3.2vw,2rem);line-height:1.1;color:var(--text,#f3f1ea);letter-spacing:-.02em;transition:color .3s,letter-spacing .4s}
+.svc.rl>div.open h4{letter-spacing:.01em}
+.svc.rl .ic{width:clamp(38px,6vw,56px);height:clamp(38px,6vw,56px);color:var(--acc);transition:transform .6s cubic-bezier(.3,1.6,.5,1),color .3s;grid-column:3;grid-row:1}
+.svc.rl .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.svc.rl>div.open .ic{transform:rotate(-14deg) scale(1.2)}
+.svc.rl .dsc{grid-column:2/4;grid-row:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.svc.rl>div.open .dsc{grid-template-rows:1fr}
+.svc.rl .dsc>div{overflow:hidden;min-height:0}
+.svc.rl .dsc p{margin:12px 0 2px;font-size:clamp(.95rem,2.2vw,1.12rem);color:#111;max-width:46ch;font-weight:500}
+.svc.rl>div.open .no,.svc.rl>div.open h4,.svc.rl>div.open .ic{color:#111}
+.svc.rl>div:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){.svc.rl>div{grid-template-columns:auto 1fr auto}.svc.rl .dsc{grid-column:1/4}}
+@media(prefers-reduced-motion:reduce){.svc.rl>div{opacity:1;translate:none;transition:none}}
+
+/* ===== v11: skills rings, About photo tilt, compact What-I-do tiles ===== */
+/* 1. skills: radial gauges */
+.bars{display:none!important}
+.rings{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;margin-top:6px}
+.rg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;cursor:default}
+.rg .dial{position:relative;width:clamp(96px,14vw,124px);aspect-ratio:1;transition:transform .4s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.rg:hover .dial{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 14px rgba(230,255,0,.45))}
+.rg svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.rg .tr{fill:none;stroke:#3a3a3a;stroke-width:7}
+.rg .pg{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*160ms)}
+.rg.go .pg{stroke-dashoffset:var(--o)}
+.rg .orb{fill:none;stroke:rgba(230,255,0,.35);stroke-width:1.5;stroke-dasharray:2 7;transform-origin:50px 50px;animation:orb 14s linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+.rg .num{position:absolute;inset:0;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(1.1rem,2.4vw,1.5rem);color:#fff}
+.rg .num sup{font-size:.5em;color:var(--acc);margin-left:1px;top:-.35em;position:relative;vertical-align:baseline}
+.rg b{font-weight:700;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){.rg .pg{transition:none}.rg .orb{animation:none}}
+
+/* 2. About photo: same tilt + glare as the hero photo */
+.phw{perspective:900px;touch-action:pan-y;cursor:pointer}
+.about .ph,.about .ph:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;will-change:transform}
+.phw.act .ph{transition:transform .05s linear}
+.about .ph::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.4),transparent 55%);opacity:0;transition:opacity .25s;mix-blend-mode:soft-light;z-index:3}
+.phw.act .ph::after{opacity:1}
+.st{translate:calc(var(--px,0)*16px) calc(var(--py,0)*16px);transition:translate .18s ease-out,transform .3s}
+.s2{translate:calc(var(--px,0)*-18px) calc(var(--py,0)*14px)}
+.phw.pop .ph{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.about .ph{transform:none!important}}
+
+/* 3. What I do: compact tiles */
+.svc.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc.rl>div{display:flex;flex-direction:column;justify-content:flex-end;height:clamp(176px,16vw,196px);padding:16px 18px;border-radius:22px}
+.svc.rl .no{position:absolute;top:16px;left:18px}
+.svc.rl .ic{position:absolute;top:12px;right:14px;width:40px;height:40px;grid-column:auto;grid-row:auto}
+.svc.rl h4{font-size:clamp(1rem,1.45vw,1.2rem);letter-spacing:-.01em}
+.svc.rl>div.open h4{letter-spacing:-.01em}
+.svc.rl .dsc{grid-column:auto;grid-row:auto}
+.svc.rl .dsc p{font-size:.9rem;margin:8px 0 0;max-width:none}
+@media(max-width:900px){.svc.rl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc.rl{gap:10px}.svc.rl>div{height:204px;padding:14px;border-radius:18px}.svc.rl .no{top:14px;left:14px}.svc.rl .ic{top:10px;right:10px;width:34px;height:34px}.svc.rl h4{font-size:.98rem}.svc.rl .dsc p{font-size:.8rem}}
+
+.svc.rl>div{align-items:flex-start;text-align:left}
+.svc.rl h4,.svc.rl .dsc p{text-align:left}
 </style></head><body>
 <div id="prog"></div><div id="fg" aria-hidden="true"></div><nav><b>Sanidhya Tiwari</b><div><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div><small class="nl">Graphic designer and content strategist<br>Based in Bengaluru, India</small><a class="ne" href="mailto:sanidhyatiwari1510@gmail.com">sanidhyatiwari1510@gmail.com</a></nav>
 <header class="hero hero2"><div class="ghost" aria-hidden="true">PORTFOLIO</div><div id="spot"></div>
@@ -401,4 +490,62 @@ $("#cf").onsubmit=e=>{e.preventDefault();const ty=[...document.querySelectorAll(
 $("#me2").src=ME;
 (()=>{const W=["Graphic designer","Content strategist","Visual storyteller","Brand builder"],el=$("#rw");let i=0;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(()=>{i=(i+1)%W.length;el.classList.add("out");setTimeout(()=>{el.textContent=W[i];el.classList.remove("out")},300)},2300)})();
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;e.preventDefault();el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}));
+
+(()=>{const pc=document.querySelector(".pc"),pic=pc.querySelector(".pic");if(!pc||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const move=e=>{const r=pc.getBoundingClientRect(),px=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2)),py=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+pc.classList.add("act");pic.style.setProperty("--rx",(-py*10)+"deg");pic.style.setProperty("--ry",(px*12)+"deg");pic.style.setProperty("--gx",(px*50+50)+"%");pic.style.setProperty("--gy",(py*50+50)+"%");pc.style.setProperty("--px",px);pc.style.setProperty("--py",py)};
+const reset=()=>{pc.classList.remove("act");pic.style.setProperty("--rx","0deg");pic.style.setProperty("--ry","0deg");pc.style.setProperty("--px",0);pc.style.setProperty("--py",0)};
+pc.addEventListener("pointermove",move);pc.addEventListener("pointerdown",e=>{move(e);pc.classList.remove("pop");void pc.offsetWidth;pc.classList.add("pop")});
+["pointerleave","pointerup","pointercancel"].forEach(t=>pc.addEventListener(t,reset))})();
+
+(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const mk=(el,fn)=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(" "));return}fn(fr,t)});c.replaceWith(fr)}else if(c.nodeType===1&&c.tagName!=="BR")walk(c)})};el.setAttribute("aria-label",el.textContent.replace(/\s+/g," ").trim());walk(el)};
+const sp=[...document.querySelectorAll("h2,.sh")];
+sp.forEach(el=>{let k=0;mk(el,(fr,t)=>{const w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");[...t].forEach(l=>{const c=document.createElement("span");c.className="ch";c.textContent=l;c.style.setProperty("--i",k);k++;w.appendChild(c)});fr.appendChild(w)});
+const n=k;el.querySelectorAll(".ch").forEach(c=>c.style.setProperty("--dx",((+c.style.getPropertyValue("--i")-n/2)*.35)+"em"));el.classList.add("sp")});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.35});
+sp.forEach(el=>io.observe(el));
+const sc=[...document.querySelectorAll(".lede,.abt > p:not(.lede)")];
+sc.forEach(el=>{mk(el,(fr,t)=>{const w=document.createElement("span");w.className="wd";w.textContent=t;fr.appendChild(w)});el.classList.add("sc")});
+const upd=()=>{const vh=innerHeight;sc.forEach(el=>{const r=el.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.5+r.height*.6))),ws=el.querySelectorAll(".wd"),on=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<on))})};
+let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{upd();tk=0})}},{passive:true});addEventListener("resize",upd);upd()})();
+
+(()=>{const w=document.querySelector(".svc");if(!w)return;
+const I=['<svg viewBox="0 0 48 48"><rect x="4" y="12" width="14" height="24" rx="3"/><rect x="17" y="8" width="14" height="32" rx="3"/><rect x="30" y="12" width="14" height="24" rx="3"/></svg>','<svg viewBox="0 0 48 48"><circle cx="19" cy="24" r="13"/><rect x="21" y="11" width="22" height="22" rx="4"/></svg>','<svg viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="3"/><path d="M15 14h18M15 22h18M15 30h10"/></svg>','<svg viewBox="0 0 48 48"><path d="M24 11C19 7 11 7 5 9v30c6-2 14-2 19 2 5-4 13-4 19-2V9c-6-2-14-2-19 2zM24 11v30"/></svg>','<svg viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="6"/><path d="M20 17l11 7-11 7z"/></svg>','<svg viewBox="0 0 48 48"><path d="M5 37l12-13 8 7 17-20"/><path d="M31 11h11v11"/></svg>'];
+const rows=[...w.children];
+rows.forEach((r,i)=>{const h=r.querySelector("h4"),p=r.querySelector("p");
+const n=document.createElement("span");n.className="no";n.textContent=String(i+1).padStart(2,"0");n.setAttribute("aria-hidden","true");
+const ic=document.createElement("span");ic.className="ic";ic.setAttribute("aria-hidden","true");ic.innerHTML=I[i%I.length];
+const d=document.createElement("div");d.className="dsc";const in_=document.createElement("div");in_.appendChild(p);d.appendChild(in_);
+r.prepend(n);r.appendChild(ic);r.appendChild(d);r.style.setProperty("--k",i);r.setAttribute("role","button");r.setAttribute("tabindex","0");r.setAttribute("aria-expanded","false")});
+w.classList.add("rl");
+const open=r=>rows.forEach(x=>{const o=x===r;x.classList.toggle("open",o);x.setAttribute("aria-expanded",o)});
+const hov=matchMedia("(hover:hover)").matches;
+rows.forEach(r=>{if(hov)r.addEventListener("mouseenter",()=>open(r));
+r.addEventListener("click",()=>open(r.classList.contains("open")&&!hov?null:r));
+r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(r)}})});
+open(rows[0]);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){w.classList.add("go");o.disconnect()}},{threshold:.15}).observe(w)})();
+
+(()=>{
+/* skills rings */
+const bars=document.querySelector(".bars");
+if(bars){const C=2*Math.PI*42,wrap=document.createElement("div");wrap.className="rings";
+[...bars.children].forEach((d,i)=>{const l=d.querySelector("span").textContent,v=+d.querySelector("i").dataset.w;
+const g=document.createElement("div");g.className="rg";g.style.setProperty("--k",i);g.style.setProperty("--c",C.toFixed(1));g.style.setProperty("--o",(C*(1-v/100)).toFixed(1));g.dataset.v=v;
+g.innerHTML='<div class="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="orb" cx="50" cy="50" r="49"/><circle class="tr" cx="50" cy="50" r="42"/><circle class="pg" cx="50" cy="50" r="42"/></svg><div class="num"><span><span class="cv">0</span><sup>%</sup></span></div></div><b></b>';
+g.querySelector("b").textContent=l;g.setAttribute("role","img");g.setAttribute("aria-label",l+" "+v+" percent");wrap.appendChild(g)});
+bars.after(wrap);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cnt=(g,i)=>{const el=g.querySelector(".cv"),t=+g.dataset.v;if(reduce){el.textContent=t;return}const st=performance.now()+i*160;(function f(n){const p=Math.max(0,Math.min((n-st)/1800,1)),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e);if(p<1)requestAnimationFrame(f)})(performance.now())};
+const o=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){const gs=[...wrap.children];gs.forEach((g,i)=>{g.classList.add("go");cnt(g,i)});o.disconnect()}}),{threshold:.3});o.observe(wrap)}
+/* about photo tilt */
+const pw=document.querySelector(".phw");
+if(pw&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const ph=pw.querySelector(".ph");
+const mv=e=>{const r=pw.getBoundingClientRect(),px=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2)),py=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+pw.classList.add("act");ph.style.setProperty("--rx",(-py*10)+"deg");ph.style.setProperty("--ry",(px*12)+"deg");ph.style.setProperty("--gx",(px*50+50)+"%");ph.style.setProperty("--gy",(py*50+50)+"%");pw.style.setProperty("--px",px);pw.style.setProperty("--py",py)};
+const rs=()=>{pw.classList.remove("act");ph.style.setProperty("--rx","0deg");ph.style.setProperty("--ry","0deg");pw.style.setProperty("--px",0);pw.style.setProperty("--py",0)};
+pw.addEventListener("pointermove",mv);pw.addEventListener("pointerdown",e=>{mv(e);pw.classList.remove("pop");void pw.offsetWidth;pw.classList.add("pop")});
+["pointerleave","pointerup","pointercancel"].forEach(t=>pw.addEventListener(t,rs))}
+})();
 </script></body></html>
